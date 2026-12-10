@@ -1,6 +1,6 @@
 import React from 'react';
 import { useLanguage } from '../LanguageContext';
-import { Brain, GraduationCap, CheckCircle2, Mail, Send, Youtube, Linkedin } from 'lucide-react';
+import { Brain, GraduationCap, CheckCircle2, Mail, Send, Youtube, Linkedin, ArrowRight } from 'lucide-react';
 
 const icons = {
   Brain,
@@ -9,7 +9,7 @@ const icons = {
 };
 
 export const Services: React.FC = () => {
-  const { content } = useLanguage();
+  const { content, language } = useLanguage();
 
   const email = content.personal?.email;
   const socials = content.about?.socials || [];
@@ -59,6 +59,18 @@ export const Services: React.FC = () => {
                     </li>
                   ))}
                 </ul>
+
+                {service.id === 'school' && (
+                  <div className="mb-6">
+                    <a
+                      href={language === 'en' ? '/mentorship_en.html' : '/mentorship.html'}
+                      className="inline-flex items-center gap-2 text-sm font-medium text-academic-900 underline underline-offset-4 decoration-academic-400 hover:decoration-academic-900 transition-colors"
+                    >
+                      <span>{language === 'en' ? 'Learn more about mentorship' : 'Подробнее о наставничестве'}</span>
+                      <ArrowRight size={16} />
+                    </a>
+                  </div>
+                )}
                 
                 <div className="flex flex-col gap-3">
                   <span className="text-xs font-semibold uppercase tracking-wide text-academic-500">
