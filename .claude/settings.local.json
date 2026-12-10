@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(rm -f induction.aux induction.log induction.out induction.toc && ls -la induction.*)"
+    ],
+    "additionalDirectories": [
+      "/home/nkrishelie/MATH/homepage/public/Materials"
+    ]
+  }
+}
