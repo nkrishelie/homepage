@@ -225,8 +225,31 @@ export const BookDetails: React.FC = () => {
               <p className="text-lg font-serif font-bold text-academic-900 mb-2">
                 Nikolai I. Kazimirov, Ph.D.
               </p>
-              <p className="text-sm md:text-[15px] text-academic-700 leading-relaxed mb-4">
+              <p className="text-sm md:text-[15px] text-academic-700 leading-relaxed mb-3">
                 {b.authorBio}
+              </p>
+              <p className="text-sm md:text-[15px] text-academic-700 leading-relaxed mb-4">
+                {language === 'ru' ? (
+                  <>
+                    Провожу индивидуальные занятия (логика, теория множеств, фундаментальные курсы, подготовка к ШАД и магистратуре) —{' '}
+                    <a
+                      href="/mentorship.html"
+                      className="font-medium text-academic-900 underline underline-offset-4 decoration-academic-400 hover:decoration-academic-900"
+                    >
+                      подробнее о наставничестве →
+                    </a>
+                  </>
+                ) : (
+                  <>
+                    Available for one-on-one mentorship (logic, set theory, core university math, graduate / SHAD prep) —{' '}
+                    <a
+                      href="/mentorship_en.html"
+                      className="font-medium text-academic-900 underline underline-offset-4 decoration-academic-400 hover:decoration-academic-900"
+                    >
+                      mentorship details →
+                    </a>
+                  </>
+                )}
               </p>
               <div className="flex flex-wrap gap-4 text-sm text-academic-700">
                 {telegram && (
