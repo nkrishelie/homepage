@@ -11,6 +11,16 @@
       <priority>0.8</priority>
    </url>
    <url>
+      <loc>https://mathem.at/mentorship.html</loc>
+      <changefreq>monthly</changefreq>
+      <priority>0.85</priority>
+   </url>
+   <url>
+      <loc>https://mathem.at/mentorship_en.html</loc>
+      <changefreq>monthly</changefreq>
+      <priority>0.85</priority>
+   </url>
+   <url>
       <loc>https://mathem.at/book</loc>
       <changefreq>monthly</changefreq>
       <priority>0.3</priority>
