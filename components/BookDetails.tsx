@@ -223,7 +223,7 @@ export const BookDetails: React.FC = () => {
                 {language === 'ru' ? 'Об авторе' : 'About the Author'}
               </h2>
               <p className="text-lg font-serif font-bold text-academic-900 mb-2">
-                Nikolai I. Kazimirov, Ph.D.
+                {language === 'ru' ? 'Николай И. Казимиров, к.ф.-м.н.' : 'Nikolai I. Kazimirov, Ph.D.'}
               </p>
               <p className="text-sm md:text-[15px] text-academic-700 leading-relaxed mb-3">
                 {b.authorBio}
