@@ -61,8 +61,7 @@ export const content: SiteContent = {
       details: [
         "Mathematical Logic, Set Theory, Model Theory",
         "Linear Algebra, Group Theory, Probability Theory",
-        "Yandex SHAD / Masters Prep (Math Track)",
-        "Academic Style, LaTeX & Proof Writing"
+        "Yandex SHAD / Masters Prep (Math Track)"
       ],
       cta: "Discuss Goals",
       iconName: "GraduationCap"
