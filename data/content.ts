@@ -83,6 +83,14 @@ export const content: SiteContent = {
       link: "https://arxiv.mathem.at/",
       techStack: "Data Viz / Big Data",
       vpnRequired: true
+    },
+    {
+      id: "model-ai",
+      title: "Теоретико-модельный ИИ-агент",
+      description: "Онлайн-стенд ИИ-агента, строящего внутреннюю первопорядковую теорию незнакомой среды по данным малоразмерного двоичного датчика на примере девяти математических вселенных: выявление предикатов, операций и вычисление аксиом.",
+      link: "https://model-ai.mathem.at/",
+      techStack: "Model Theory / AI Agent",
+      vpnRequired: true
     }
   ],
   books: [

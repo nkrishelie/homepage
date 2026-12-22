@@ -15,7 +15,7 @@ export const Projects: React.FC = () => {
           <div className="w-16 h-1 bg-academic-500 mx-auto opacity-50"></div>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-8">
+        <div className="grid md:grid-cols-3 gap-8">
           {content.projects.map((project) => (
             <a 
               key={project.id}

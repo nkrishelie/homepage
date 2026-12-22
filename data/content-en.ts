@@ -83,6 +83,14 @@ export const content: SiteContent = {
       link: "https://arxiv.mathem.at/",
       techStack: "Data Viz / Big Data",
       vpnRequired: true
+    },
+    {
+      id: "model-ai",
+      title: "Model-Theoretic AI Agent",
+      description: "An online testbed for an AI agent that builds an internal first-order theory of an unfamiliar environment from a low-dimensional binary sensor across nine mathematical universes: identifying predicates, operations, and certifying axioms.",
+      link: "https://model-ai.mathem.at/",
+      techStack: "Model Theory / AI Agent",
+      vpnRequired: true
     }
   ],
   books: [
