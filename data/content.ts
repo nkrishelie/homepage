@@ -192,6 +192,7 @@ export const content: SiteContent = {
     ],
     socials: [
       { label: "Telegram", href: "https://t.me/mathreisender" },
+      { label: "Telegram-канал", href: "https://t.me/mathreisender_geschwaetz" },
       { label: "YouTube", href: "https://www.youtube.com/@reisedurchdiemathe" },
       { label: "Email", href: "mailto:ngoogstein@gmail.com" },
       // Добавляем новые пункты для баланса:
