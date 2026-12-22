@@ -36,8 +36,8 @@ export const MATERIAL_CATEGORY_LABELS: Record<string, MaterialCategoryLabels> = 
     "en": "Geometry and topology"
   },
   "sets": {
-    "ru": "Теория множеств",
-    "en": "Set theory"
+    "ru": "Теория множеств и теория моделей",
+    "en": "Set theory and model theory"
   },
   "foundations": {
     "ru": "Основания, логика, вычислимость",
@@ -155,14 +155,14 @@ export const MATERIALS_ITEMS: MaterialItem[] = [
     "filename": "elementary_maps_zoo_en.html",
     "href": "/Materials/elementary_maps_zoo_en.html",
     "title": "A Zoo of Maps Between Models",
-    "category": "foundations",
+    "category": "sets",
     "lang": "en"
   },
   {
     "filename": "elementary_maps_zoo.html",
     "href": "/Materials/elementary_maps_zoo.html",
     "title": "Зоопарк отображений между моделями",
-    "category": "foundations",
+    "category": "sets",
     "lang": "ru"
   },
   {
@@ -197,14 +197,14 @@ export const MATERIALS_ITEMS: MaterialItem[] = [
     "filename": "henkin_construction_en.html",
     "href": "/Materials/henkin_construction_en.html",
     "title": "The Henkin Construction — An Interactive Demonstration",
-    "category": "foundations",
+    "category": "sets",
     "lang": "en"
   },
   {
     "filename": "henkin_construction.html",
     "href": "/Materials/henkin_construction.html",
     "title": "Конструкция Хенкина — интерактивная демонстрация",
-    "category": "foundations",
+    "category": "sets",
     "lang": "ru"
   },
   {
@@ -295,14 +295,14 @@ export const MATERIALS_ITEMS: MaterialItem[] = [
     "filename": "model_theoretic_agent_en.html",
     "href": "/Materials/model_theoretic_agent_en.html",
     "title": "A Model-Theoretic AI Agent",
-    "category": "foundations",
+    "category": "sets",
     "lang": "en"
   },
   {
     "filename": "model_theoretic_agent.html",
     "href": "/Materials/model_theoretic_agent.html",
     "title": "Теоретико-модельный ИИ-агент",
-    "category": "foundations",
+    "category": "sets",
     "lang": "ru"
   },
   {

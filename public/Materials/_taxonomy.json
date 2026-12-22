@@ -28,8 +28,8 @@
       "en": "Geometry and topology"
     },
     "sets": {
-      "ru": "Теория множеств",
-      "en": "Set theory"
+      "ru": "Теория множеств и теория моделей",
+      "en": "Set theory and model theory"
     },
     "foundations": {
       "ru": "Основания, логика, вычислимость",
@@ -77,20 +77,20 @@
     "set_theories.html": "sets",
     "set_theories_en.html": "sets",
     "diagonal.html": "foundations",
-    "henkin_construction.html": "foundations",
-    "henkin_construction_en.html": "foundations",
+    "henkin_construction.html": "sets",
+    "henkin_construction_en.html": "sets",
     "induction.html": "foundations",
     "induction_en.html": "foundations",
     "second_order_arithmetic.html": "foundations",
     "second_order_arithmetic_en.html": "foundations",
-    "elementary_maps_zoo.html": "foundations",
-    "elementary_maps_zoo_en.html": "foundations",
+    "elementary_maps_zoo.html": "sets",
+    "elementary_maps_zoo_en.html": "sets",
     "propositional_calculus.html": "foundations",
     "propositional_calculus_en.html": "foundations",
     "first_order_logic.html": "foundations",
     "first_order_logic_en.html": "foundations",
-    "model_theoretic_agent.html": "foundations",
-    "model_theoretic_agent_en.html": "foundations",
+    "model_theoretic_agent.html": "sets",
+    "model_theoretic_agent_en.html": "sets",
     "galton_watson_process.html": "probability",
     "galton_watson_process_en.html": "probability",
     "maglish_b1_formal_logic.html": "maglish",
