@@ -29,6 +29,7 @@ The book is organized like a foreign-language curriculum, moving from everyday m
 
 - [Propositional Calculus (EN)](https://mathem.at/Materials/propositional_calculus_en.html) | [RU](https://mathem.at/Materials/propositional_calculus.html)
 - [First-Order Predicate Calculus (EN)](https://mathem.at/Materials/first_order_logic_en.html) | [RU](https://mathem.at/Materials/first_order_logic.html)
+- [A Model-Theoretic AI Agent (EN)](https://mathem.at/Materials/model_theoretic_agent_en.html) | [RU](https://mathem.at/Materials/model_theoretic_agent.html)
 - [The Henkin Construction (EN)](https://mathem.at/Materials/henkin_construction_en.html) | [RU](https://mathem.at/Materials/henkin_construction.html)
 - [Axiomatic Set Theories (EN)](https://mathem.at/Materials/set_theories_en.html) | [RU](https://mathem.at/Materials/set_theories.html)
 - [Second-Order Arithmetic (EN)](https://mathem.at/Materials/second_order_arithmetic_en.html) | [RU](https://mathem.at/Materials/second_order_arithmetic.html)

@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Model-Theoretic AI Agent</title>
+<meta name="description" content="An AI agent that constructs an internal first-order theory of an unfamiliar environment from a low-dimensional binary sensor: Robinson diagram, reducts and automorphisms, imaginary sorts M^eq, active separation of Z and Q, splitting a mixed predicate R, an online testbed across nine universes, and a comparison with language models.">
+<link rel="canonical" href="https://mathem.at/Materials/model_theoretic_agent_en.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A Model-Theoretic AI Agent">
+<meta property="og:description" content="An AI agent that constructs an internal first-order theory of an unfamiliar environment from a low-dimensional binary sensor: online testbed across nine mathematical universes and comparison with language models.">
+<meta property="og:url" content="https://mathem.at/Materials/model_theoretic_agent_en.html">
+<meta property="og:locale" content="en_US">
+<link rel="alternate" hreflang="ru" href="/Materials/model_theoretic_agent.html">
+<link rel="alternate" hreflang="en" href="/Materials/model_theoretic_agent_en.html">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iMTYiIGZpbGw9IiMxYTE5MTciLz48dGV4dCB4PSIxNiIgeT0iMTciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIiBmaWxsPSIjZmZmIiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iNzAwIiBmb250LWZhbWlseT0iR2VvcmdpYSwgc2VyaWYiPuKIgDwvdGV4dD48L3N2Zz4=">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, KATEX_OPTS)"></script>
+<style>
+:root {
+  --bg: #faf9f6; --surface2: #f2f0eb;
+  --border: #dcd9d2; --border2: #c5c1b7;
+  --text: #1a1917; --muted: #5a5750; --faint: #8a8680;
+  --blue: #3a5f9e; --blue-bg: #e8eef7;
+  --teal: #1f6f5c; --teal-bg: #e6f5ef;
+  --amber: #9a5b13; --amber-bg: #fdf3e0;
+  --cyan-bg: #e8f4f8; --cyan: #236880;
+  --red: #a93226;
+  --mono: 'JetBrains Mono', 'Fira Mono', 'Cascadia Code', monospace;
+  --serif: 'EB Garamond', Georgia, 'Times New Roman', serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--serif); background: var(--bg); color: var(--text); font-size: 22px; line-height: 1.65; min-height: 100vh; overflow-wrap: break-word; }
+.page { max-width: 1320px; margin: 0 auto; padding: 3rem 2.5rem 5rem; }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.8rem; }
+.crumbs { font-family: var(--mono); font-size: 12.5px; color: var(--faint); }
+.crumbs a { color: var(--faint); text-decoration: none; border-bottom: none; }
+.crumbs a:hover { color: var(--text); }
+.lang-pills { display: flex; gap: 8px; }
+.lang-pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; font-family: var(--mono); font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; border: 1px solid var(--border2); color: var(--muted); }
+.lang-pill.active { background: var(--text); color: #fff; border-color: var(--text); }
+.lang-pill:not(.active):hover { border-color: var(--text); }
+header { border-bottom: 1.5px solid var(--text); padding-bottom: 1.5rem; margin-bottom: 2.5rem; }
+.kicker { font-family: var(--mono); font-size: 14px; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); margin-bottom: .6rem; }
+h1 { font-size: clamp(28px, 3.2vw, 44px); font-weight: 500; line-height: 1.15; margin-bottom: .5rem; }
+.subtitle { font-size: 19px; font-style: italic; color: var(--muted); }
+.pdf-banner { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem .6rem; margin-top: 1.1rem; background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: .8rem 1.1rem; font-size: 17px; color: var(--muted); }
+a { color: var(--blue); text-decoration: none; border-bottom: 1px solid rgba(58, 95, 158, .35); overflow-wrap: anywhere; }
+a:hover { border-bottom-color: var(--blue); }
+a.ref { border-bottom: none; overflow-wrap: normal; }
+a.ref:hover { border-bottom: 1px solid var(--blue); }
+article, .abstract { color: var(--muted); }
+.abstract { margin-bottom: 2.4rem; }
+.abstract h2, .toc h2 { font-family: var(--mono); font-size: 14px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); margin-bottom: .6rem; }
+.toc { margin-bottom: 2.75rem; font-size: 20px; line-height: 1.45; }
+.toc ol { list-style: none; }
+.toc li { margin: .25rem 0; break-inside: avoid; }
+.toc .toc-part { font-weight: 500; margin-top: .45rem; break-after: avoid; }
+.toc .toc-part:first-child { margin-top: 0; }
+.toc a { border-bottom: none; overflow-wrap: break-word; }
+.toc a:hover { border-bottom: 1px solid var(--blue); }
+[id] { scroll-margin-top: 1rem; }
+h3, h4 { color: var(--text); font-weight: 500; scroll-margin-top: 1rem; }
+h3 { font-size: 27px; line-height: 1.25; margin: 2.75rem 0 .9rem; padding-bottom: .5rem; border-bottom: 1px solid var(--border); }
+h4 { font-size: 23px; line-height: 1.3; margin: 1.9rem 0 .7rem; }
+p { margin-bottom: .9rem; }
+strong { font-weight: 500; }
+strong, em, .para-head, .fig-num { color: var(--text); }
+.para-head { font-weight: 500; }
+code { font-family: var(--mono); font-size: .82em; background: rgba(0, 0, 0, .045); border-radius: 4px; padding: .06em .32em; color: var(--text); }
+.nb { display: inline-block; max-width: 100%; }
+.katex { font-size: 1.05em; }
+.katex-display { margin: .6em 0 !important; overflow-x: auto; overflow-y: hidden; padding: .1em 0; }
+ul.plain { margin: .5rem 0 1rem 1.3rem; }
+ul.plain li { margin-bottom: .45rem; }
+ul.plain li::marker { color: var(--faint); }
+ol.refs { list-style: none; font-size: 20px; }
+ol.refs li { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: .65rem; margin-bottom: .45rem; }
+ol.refs .lab { white-space: nowrap; color: var(--text); font-weight: 500; }
+.table-wrap { overflow-x: auto; margin: 1.1rem 0 1.4rem; }
+table { border-collapse: collapse; margin: 0 auto; width: 100%; font-size: 19px; color: var(--text); }
+th, td { padding: .5rem .85rem; vertical-align: top; }
+th { font-weight: 500; border-bottom: 1.5px solid var(--text); text-align: left; }
+tbody tr + tr td { border-top: 1px solid var(--border); }
+tbody tr.summary-row td { border-top: 1.5px solid var(--text); }
+.table-caption { font-size: 18px; color: var(--muted); text-align: center; margin-top: .5rem; margin-bottom: 1.2rem; }
+.scorebar { display: block; width: 92px; height: 7px; background: rgba(0,0,0,.08); border: 1px solid rgba(0,0,0,.18); border-radius: 2px; margin-top: 5px; overflow: hidden; }
+.scorebar-fill { display: block; height: 100%; border-radius: 1px; }
+figure { margin: 1.7rem 0; text-align: center; scroll-margin-top: 1rem; }
+figure svg { display: block; height: auto; margin: 0 auto; max-width: 100%; }
+figcaption { font-size: 18.5px; line-height: 1.5; color: var(--muted); margin: .7rem auto 0; max-width: 820px; text-align: center; }
+.fig-num { font-weight: 500; }
+.fnref { font-size: .72em; line-height: 0; }
+.fnref a { border-bottom: none; }
+.footnote { font-size: 18.5px; line-height: 1.5; color: var(--muted); border-top: 1px solid var(--border); margin: .4rem 0 1.3rem; padding-top: .6rem; }
+.fnback { border-bottom: none; }
+.prompt-box { background: var(--surface2); border: 1px solid var(--border2); border-radius: 6px; padding: 1rem 1.25rem; font-family: var(--mono); font-size: 14px; line-height: 1.55; color: var(--text); overflow-x: auto; white-space: pre-wrap; margin: 1rem 0 1.5rem; }
+.page-footer { margin-top: 1.6rem; padding-top: 1.1rem; border-top: .5px solid var(--border); font-family: var(--mono); font-size: 13px; letter-spacing: .04em; color: var(--faint); text-align: center; line-height: 1.5; }
+.page-footer a { color: var(--faint); text-decoration: none; border-bottom: 1px solid rgba(138, 134, 128, .35); }
+.page-footer a:hover { color: var(--muted); border-bottom-color: var(--muted); }
+@media (min-width: 961px) {
+  .toc ol { columns: 2; column-gap: 3rem; }
+}
+@media (max-width: 700px) {
+  body { font-size: 19px; }
+  .page { padding: 1.5rem 1rem 3rem; }
+  h3 { font-size: 23px; }
+  h4 { font-size: 20px; }
+  .toc { font-size: 18px; }
+  ol.refs { font-size: 18px; }
+  figcaption, .footnote, .table-caption { font-size: 16.5px; }
+  table { font-size: 17px; }
+  th, td { padding: .35rem .55rem; }
+  .prompt-box { font-size: 12.5px; padding: .8rem .9rem; }
+}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5GESL9WGMF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-5GESL9WGMF');
+</script>
+</head>
+<body>
+<div class="page">
+
+<div class="topbar">
+  <div class="crumbs"><a href="https://mathem.at">← mathem.at</a> / <a href="/#materials">Materials</a></div>
+  <div class="lang-pills">
+    <a class="lang-pill active" href="/Materials/model_theoretic_agent_en.html?lang=en">🇬🇧 EN</a>
+    <a class="lang-pill" href="/Materials/model_theoretic_agent.html?lang=ru">🇷🇺 RU</a>
+  </div>
+<script>
+(function () {
+  var KEY = 'mathem_lang';
+  var pills = document.querySelectorAll('.lang-pill');
+  if (!pills.length) return;
+  var activeHref = null, otherHref = null, otherLang = null;
+  pills.forEach(function (a) {
+    var href = a.getAttribute('href');
+    var lang = /_en\.html/.test(href.split('?')[0]) ? 'en' : 'ru';
+    if (a.classList.contains('active')) { activeHref = href; }
+    else { otherHref = href; otherLang = lang; }
+  });
+  var currentLang = /_en\.html/.test((activeHref || location.pathname).split('?')[0]) ? 'en' : 'ru';
+  var params = new URLSearchParams(location.search);
+  if (params.get('lang')) {
+    try { localStorage.setItem(KEY, params.get('lang')); } catch (e) {}
+    return;
+  }
+  var pref;
+  try { pref = localStorage.getItem(KEY); } catch (e) {}
+  if (pref && pref === otherLang && otherHref) {
+    location.replace(otherHref);
+    return;
+  }
+  try { localStorage.setItem(KEY, currentLang); } catch (e) {}
+})();
+</script>
+</div>
+
+<header>
+  <p class="kicker">Model Theory · AI Agents · Formal Foundations</p>
+  <h1>A Model-Theoretic AI Agent</h1>
+  <p class="subtitle">Nikolai I. Kazimirov · Concept, online testbed, and comparison with language models</p>
+  <div class="pdf-banner">📄 The same text as a PDF: <a href="/Materials/model_theoretic_agent_en.pdf" target="_blank" rel="noopener noreferrer">A Model-Theoretic AI Agent (PDF)</a> · Online testbed: <a href="https://model-ai.mathem.at/" target="_blank" rel="noopener noreferrer">model-ai.mathem.at</a></div>
+</header>
+
+<section class="abstract">
+  <h2>Abstract</h2>
+  <p>This article describes the idea of equipping an AI agent with concepts and skills drawn from model theory. The central aim is to enable a robot placed in an unfamiliar environment with a modest sensor to construct an internal first-order theory of that environment from a small volume of observational and experimental data: identifying active predicates, operations, and the axioms they satisfy. The concept is illustrated by an online testbed across nine external mathematical universes and a low-dimensional binary detector, demonstrating the full loop of testing and certifying candidate axioms. The axioms themselves are both retrieved from the agent's library and computed directly from the data.</p>
+</section>
+
+<nav class="toc" aria-label="Contents">
+  <h2>Contents</h2>
+  <ol>
+    <li class="toc-part"><a href="#sec-1">1. The Idea</a></li>
+    <li class="toc-part"><a href="#sec-2">2. Agent Architecture</a></li>
+    <li class="toc-part"><a href="#sec:language">3. Language of the Internal Theory</a></li>
+    <li class="toc-part"><a href="#sec-4">4. The Testbed</a></li>
+    <li class="toc-part"><a href="#sec-5">5. Comparison with Language Models</a></li>
+    <li class="toc-part"><a href="#sec-6">6. Strengths, Boundaries, and the Role of Language Models</a></li>
+    <li class="toc-part"><a href="#sec-refs">References</a></li>
+    <li class="toc-part"><a href="#app:prompt">Appendix A. Unified Prompt for Language Models</a></li>
+  </ol>
+</nav>
+
+<article>
+<h3 id="sec-1">1. The Idea</h3>
+<p>Imagine a robot entering an unfamiliar room for the first time. Walls, light, and objects carry no names yet. Its sensor is modest: a few dozen bits per frame, like a tiny array of photoreceptors. Its actuator can perform only a short list of movements. From this narrow stream the robot must assemble an internal picture of the room accurate enough to predict the next frame and guide the next action.</p>
+<p>It is natural to view the external world as a sufficiently rich (infinite) structure \(\World\) with an unknown signature. The robot accesses only the slice that passes through its detectors and actuators. The perceptual channel reads the environment's response; the motor channel executes a narrow set of operations permitted inside <span class="nb">\(\World\).</span> Eventually both channels speak the same language of binary frames, much as the human central nervous system drives muscles with electrical impulses even though retina and muscle are continuous.</p>
+<p>Compression sits between the continuous world and the binary frame. First the signal is discretized, as at an analog-to-digital converter or the pixels of a CCD sensor, and then its dimension is reduced to the sensor's capacity by a neural network, principal component analysis, or another stable projector. The robot receives the resulting frame <span class="nb">\(w_t\),</span> while the continuous physics remains behind the receptor.</p>
+<p>The central nervous system (CNS) buffers transitions <span class="nb">\((w_t, u_t, w_{t+1})\):</span> what was observed, which impulse went to the actuator, and what came back. When the robot merely observes, the stream is unary (frame after frame); when it intervenes, the stream is binary (action and response). To the model-theoretic core, both form a sequence of facts.</p>
+<p>Facts accumulate in a memory buffer. Once enough facts arrive, the core searches for active predicates, operations, and constants. Familiar algebraic laws can be drawn from a bank of standard axioms (commutativity, associativity, identity elements, inverses, distributivity, and so on) so that known structures need not be reinvented from scratch. Whenever observations fail to fit standard schemas, the core searches directly on the data for short new laws and definitions. Redundant empirical checks of consequences already entailed by, or contradicting, accepted axioms are avoided by a Lean-style deductive filter that derives consequences and rejects hypotheses logically incompatible with the log before new trials are spent. Since the external environment is assumed consistent over the observed slice, compression errors can still induce a contradiction inside the diagram itself (an echo of the Duhem–Quine thesis [<a class="ref" href="#ref-duhem1906">2</a>, <a class="ref" href="#ref-quine1951">11</a>]), triggering a relabeling signal back to the lower layer; otherwise any contradiction belongs to the agent's hypothesis.</p>
+<p>Learning thus becomes theory building: the agent names the sensor-accessible slice of reality in a finite language, checks candidate axioms against its log, and chooses the next movement where competing pictures diverge. In effect, the agent evolves across reducts and submodels of the ambient structure \(\World\) toward the best fit with observed data.</p>
+
+<h3 id="sec-2">2. Agent Architecture</h3>
+<p>Figure <a class="ref" href="#fig:agent">1</a> collects the modules of the loop. Downward arrows carry observations; upward arrows return two feedback signals: the motor impulse \(u_{t+1}\) to the actuator and a relabeling command (\(\mathrm{SPLIT}\))<sup class="fnref"><a id="fnref1" href="#fn1">1</a></sup> to the compression block whenever the symbolic layer detects falsely merged states.</p>
+<p class="footnote" id="fn1"><sup>1</sup> Whenever coarse compression merges two distinct physical states into one binary code \(s_k\), the same input yields conflicting outputs in the log, breaking channel functionality; \(\mathrm{SPLIT}(s_k)\) instructs the compression layer to repartition cluster \(s_k\) within the same fixed frame width or separate it via a series of micro-probes (much as the human eye shifts focus through lens elasticity while the number of retinal photoreceptors stays fixed). <a class="fnback" href="#fnref1" aria-label="Back to text">↩</a></p>
+
+<figure id="fig:agent">
+<svg viewBox="0 0 720 490" role="img" aria-label="Modules of the model-theoretic agent: external world, detector and actuator, compression, CNS, fact memory, schema bank, new law search, and Lean filter with u_{t+1} and SPLIT feedback loops." style="width:min(100%, 720px)">
+  <defs>
+    <marker id="arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#236880"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3a5f9e"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f6f5c"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9a5b13"/>
+    </marker>
+  </defs>
+
+  <!-- World -->
+  <rect x="85" y="10" width="550" height="46" rx="4" fill="#e8f4f8" stroke="#236880" stroke-width="1.5"/>
+  <text x="100" y="29" font-family="'EB Garamond', Georgia, serif" font-size="15" fill="#1a1917"><tspan font-weight="600">External World 𝔘.</tspan> Ambient structure with unknown signature.</text>
+  <text x="100" y="47" font-family="'EB Garamond', Georgia, serif" font-size="14" fill="#5a5750">The robot accesses the slice passing through its detectors and actuators.</text>
+
+  <!-- Detector & Actuator -->
+  <rect x="85" y="78" width="262" height="52" rx="4" fill="#edf2fa" stroke="#3a5f9e" stroke-width="1.5"/>
+  <text x="98" y="98" font-family="'EB Garamond', Georgia, serif" font-size="14.5" fill="#1a1917"><tspan font-weight="600">Detector.</tspan> Discretizes the continuous</text>
+  <text x="98" y="117" font-family="'EB Garamond', Georgia, serif" font-size="13.5" fill="#5a5750">signal: ADC, CCD array, or receptor grid.</text>
+
+  <rect x="373" y="78" width="262" height="52" rx="4" fill="#edf2fa" stroke="#3a5f9e" stroke-width="1.5"/>
+  <text x="386" y="98" font-family="'EB Garamond', Georgia, serif" font-size="14.5" fill="#1a1917"><tspan font-weight="600">Actuator.</tspan> Narrow list of world operations;</text>
+  <text x="386" y="117" font-family="'EB Garamond', Georgia, serif" font-size="13.5" fill="#5a5750">impulse u<tspan baseline-shift="sub" font-size="10">t</tspan> uses the same binary format.</text>
+
+  <!-- Compression -->
+  <rect x="85" y="152" width="550" height="46" rx="4" fill="#e8eef7" stroke="#3a5f9e" stroke-width="1.5"/>
+  <text x="100" y="171" font-family="'EB Garamond', Georgia, serif" font-size="15" fill="#1a1917"><tspan font-weight="600">Compression.</tspan> A neural network, PCA, or another projection reduces the</text>
+  <text x="100" y="189" font-family="'EB Garamond', Georgia, serif" font-size="14" fill="#5a5750">discrete signal to the sensor dimension. Output: binary frame w<tspan baseline-shift="sub" font-size="10">t</tspan>.</text>
+
+  <!-- CNS -->
+  <rect x="85" y="216" width="550" height="46" rx="4" fill="#e6f5ef" stroke="#1f6f5c" stroke-width="1.5"/>
+  <text x="100" y="235" font-family="'EB Garamond', Georgia, serif" font-size="15" fill="#1a1917"><tspan font-weight="600">CNS.</tspan> Buffer of transitions (w<tspan baseline-shift="sub" font-size="10">t</tspan>, u<tspan baseline-shift="sub" font-size="10">t</tspan>, w<tspan baseline-shift="sub" font-size="10">t+1</tspan>). Unary under passive</text>
+  <text x="100" y="253" font-family="'EB Garamond', Georgia, serif" font-size="14" fill="#5a5750">observation; binary when the frame responds to an action.</text>
+
+  <!-- Fact Memory -->
+  <rect x="85" y="280" width="550" height="46" rx="4" fill="#daf0e7" stroke="#1f6f5c" stroke-width="1.5"/>
+  <text x="100" y="299" font-family="'EB Garamond', Georgia, serif" font-size="15" fill="#1a1917"><tspan font-weight="600">Fact Memory.</tspan> Accumulated atoms of the Robinson diagram. Past a</text>
+  <text x="100" y="317" font-family="'EB Garamond', Georgia, serif" font-size="14" fill="#5a5750">threshold, search begins for predicates, operations, and constants.</text>
+
+  <!-- Bank & New Law Search -->
+  <rect x="85" y="348" width="262" height="50" rx="4" fill="#fdf6e9" stroke="#9a5b13" stroke-width="1.5"/>
+  <text x="98" y="368" font-family="'EB Garamond', Georgia, serif" font-size="14.5" fill="#1a1917"><tspan font-weight="600">Schema Bank.</tspan> Standard algebraic and</text>
+  <text x="98" y="387" font-family="'EB Garamond', Georgia, serif" font-size="13.5" fill="#5a5750">geometric axioms (Mode I).</text>
+
+  <rect x="373" y="348" width="262" height="50" rx="4" fill="#fdf6e9" stroke="#9a5b13" stroke-width="1.5"/>
+  <text x="386" y="368" font-family="'EB Garamond', Georgia, serif" font-size="14.5" fill="#1a1917"><tspan font-weight="600">New Law Search.</tspan> Short identities and</text>
+  <text x="386" y="387" font-family="'EB Garamond', Georgia, serif" font-size="13.5" fill="#5a5750">splitting of mixed predicates (Mode II).</text>
+
+  <!-- Lean Filter -->
+  <rect x="85" y="422" width="550" height="54" rx="4" fill="#fdf0d5" stroke="#9a5b13" stroke-width="1.5"/>
+  <text x="100" y="442" font-family="'EB Garamond', Georgia, serif" font-size="15" fill="#1a1917"><tspan font-weight="600">Lean Filter.</tspan> Derives consequences from accepted axioms; drops hypotheses</text>
+  <text x="100" y="461" font-family="'EB Garamond', Georgia, serif" font-size="14" fill="#5a5750">incompatible with the log before new trials. Only independent claims are tested.</text>
+
+  <!-- Arrows -->
+  <path d="M 360 56 L 360 66 L 216 66 L 216 76" fill="none" stroke="#236880" stroke-width="1.5" marker-end="url(#arr-cyan)"/>
+  <path d="M 504 78 L 504 66 L 360 66 L 360 58" fill="none" stroke="#236880" stroke-width="1.5" marker-end="url(#arr-cyan)"/>
+  <path d="M 216 130 L 216 141 L 360 141 L 360 150" fill="none" stroke="#3a5f9e" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+  <line x1="360" y1="198" x2="360" y2="214" stroke="#3a5f9e" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+  <line x1="360" y1="262" x2="360" y2="278" stroke="#1f6f5c" stroke-width="1.5" marker-end="url(#arr-teal)"/>
+  <path d="M 360 326 L 360 336 L 216 336 L 216 346" fill="none" stroke="#9a5b13" stroke-width="1.5" marker-end="url(#arr-amber)"/>
+  <path d="M 360 326 L 360 336 L 504 336 L 504 346" fill="none" stroke="#9a5b13" stroke-width="1.5" marker-end="url(#arr-amber)"/>
+  <path d="M 216 398 L 216 410 L 360 410 L 360 420" fill="none" stroke="#9a5b13" stroke-width="1.5" marker-end="url(#arr-amber)"/>
+  <path d="M 504 398 L 504 410 L 360 410" fill="none" stroke="#9a5b13" stroke-width="1.5"/>
+
+  <!-- Feedback right: u_{t+1} -->
+  <path d="M 635 449 L 674 449 L 674 104 L 637 104" fill="none" stroke="#b06510" stroke-width="1.6" marker-end="url(#arr-amber)"/>
+  <text x="681" y="280" font-family="'EB Garamond', Georgia, serif" font-size="14" font-style="italic" fill="#9a5b13">u<tspan baseline-shift="sub" font-size="10">t+1</tspan></text>
+
+  <!-- Feedback left: SPLIT -->
+  <path d="M 85 449 L 46 449 L 46 175 L 83 175" fill="none" stroke="#b06510" stroke-width="1.6" marker-end="url(#arr-amber)"/>
+  <text x="7" y="316" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="500" fill="#9a5b13">SPLIT</text>
+</svg>
+<figcaption><span class="fig-num">Figure 1.</span> Modules of the model-theoretic agent. Observations flow downward; on the right the impulse \(u_{t+1}\) returns to the actuator, and on the left the relabeling signal (\(\mathrm{SPLIT}\)) returns to compression.</figcaption>
+</figure>
+
+<h3 id="sec:language">3. Language of the Internal Theory</h3>
+<p>Until stable symbols are singled out, a frame remains a bare bit string. To talk precisely about regularities of the environment, the agent uses a compact vocabulary from model theory [<a class="ref" href="#ref-hodges1993">5</a>, <a class="ref" href="#ref-marker2002">9</a>].</p>
+<p><strong>World (model \(\World\)).</strong> The external structure generating the frames; on the testbed, one of nine mathematical universes. Here we do not assume that the world model is a monster model or even homogeneous [<a class="ref" href="#ref-shelah1990">13</a>] so as to keep the testbed experiments simple (for instance, the ring \(\mathbb{Z}\) used as a world model is not saturated), whereas in a real environment it is natural to treat the physics of the world as a sufficiently rich, saturated, and homogeneous model.</p>
+<p><strong>Signature \(\Sigma_t\).</strong> The list of symbols (names of objects, operations, and relations) used to describe the accessible slice of the world. Symbols are not supplied in advance; they emerge from stable slots of the binary frame.</p>
+<p><strong>Fact.</strong> A single log entry: in passive mode, a unary record of seeing \(a\); after an action, a binary or ternary statement such as “impulse \(u\) mapped \(a\) to \(b\).” The world emits only positive responses. Negation is produced by the agent via a local closed-world assumption (in the sense of Reiter) with Kleene three-valued logic: when objects lie reliably inside the frame and a functional channel returns \(b\), every distinct output \(b' \neq b\) is treated as absent; when an object falls outside the frame, the log stays silent.</p>
+<p><strong>Robinson diagram \(\Diag(\Struct_t)\) and submodel / extension.</strong> The finite log of positive and negative atoms determines a finite partial <em>substructure</em> (submodel) \(\Struct_t\) of signature \(\Sigma_t\). By Robinson's basic lemma, any structure \(\mathfrak{N}\) satisfying \(\Diag(\Struct_t)\) is an <em>extension</em> into which \(\Struct_t\) embeds isomorphically: <span class="nb">\(\Struct_t \hookrightarrow \mathfrak{N} \upharpoonright \Sigma_t\).</span> That is precisely why a finite sample generally admits multiple incompatible continuations.</p>
+<p><strong>Theory \(T_t\) and counterexample.</strong> A theory is a set of axioms compatible with \(\Diag(\Struct_t)\): operation laws, constants, or short identities. A <em>counterexample</em> is a single fact making an axiom inconsistent with the log; the filter immediately retracts it along with dependent consequences.</p>
+<p><strong>Constant in \(\dcl(\emptyset)\).</strong> An element uniquely picked out by a parameter-free formula <span class="nb">(\(\Struct \vDash \varphi(a) \land \exists! x\,\varphi(x)\)):</span> zero and one in a ring, a group identity, or the unique fixed point of central inversion. All such elements form the definable closure of the empty set \(\dcl(\emptyset)\).</p>
+<p><strong>Expansion, reduct, and automorphism group \(\Aut(\Struct)\).</strong> Any inclusion of signatures \(\Sigma_0 \subseteq \Sigma_1\) defines a pair of inverse moves: enriching the language (<em>expansion</em>) and dropping symbols (<em>reduct</em> \(\Struct_1 \upharpoonright \Sigma_0\)). The group \(\Aut(\Struct)\) serves as an extra control channel for the emerging model and a measure of its degrees of freedom: during testing it allows the agent to skip objects lying in the same orbit (under a mono-orbital assumption on \(\World\)), thereby reducing exploration time. This marks the structural boundary between generalization and overfitting:</p>
+<ul class="plain">
+  <li>a <em>definable expansion</em> introduces new symbols via parameter-free formulas of \(\Sigma_0\) (for example, separating \(+\) and \(\cdot\) inside a mixed relation \(R\)) and preserves the automorphism group: <span class="nb">\(\Aut(\Struct_1) = \Aut(\Struct_0)\);</span></li>
+  <li>an <em>undefinable expansion</em> attaches arbitrary parameter labels or random noise bits, splitting orbits and shrinking symmetries <span class="nb">(\(\Aut(\Struct_1) \subseteq \Aut(\Struct_0)\))</span> down to a loss of transferability;</li>
+  <li>a <em>reduct</em> strikes a spurious symbol (such as a blinking noise bit) from the working signature while keeping the raw frame buffer intact, restoring symmetries. In rigid structures such as \(\mathbb{Z}\), where \(\Aut = \{\mathrm{id}\}\), generalization relies instead on agreement of bounded-depth local quantifier types (Ehrenfeucht–Fraïssé games).</li>
+</ul>
+<p><strong>Imaginary sort \(\Meq\) (Shelah).</strong> When observations distinguish objects only up to a parameter-free definable equivalence relation \(E(\bar{x}, \bar{y})\), first-order logic naturally adds a new sort of equivalence classes \(M^n / E\) with projection \(\pi_E : M^n \to M^n / E\) [<a class="ref" href="#ref-shelah1990">13</a>]. This captures how abstract “objects” emerge above raw pixels, basins of one-step responses \(M / \ker f\), and sub-pixel super-resolution via indistinguishable micro-shifts. In other words, because sensors have finite resolution, many genuinely distinct external objects may become identified in the emerging model, so quotienting is used to normalize the robot's internal model.</p>
+<p>Finally, <strong>active separation of extensions</strong> resolves cases where one finite substructure \(\Struct_t\) embeds into two <em>elementarily inequivalent extensions</em> — canonically \(\mathbb{Z}\) and \(\mathbb{Q}\) (\(\mathbb{Z} \subseteq \mathbb{Q}\), yet \(\mathbb{Z} \not\preccurlyeq \mathbb{Q}\)). Passively accumulating sums leaves the fork open, whereas checking \(\exists y\,(y + y = 1)\) separates them asymmetrically: a witness \(1/2\) rules out \(\mathbb{Z}\) unconditionally, while non-existence in \(\mathbb{Z}\) is a universal claim certified only within the finite observed window (local closed-world assumption).</p>
+
+<h3 id="sec-4">4. The Testbed</h3>
+<p>The architecture is implemented as a prototype online testbed (<a href="https://model-ai.mathem.at/" target="_blank" rel="noopener">model-ai.mathem.at</a>): a single engine connects to nine external mathematical universes.<sup class="fnref"><a id="fnref2" href="#fn2">2</a></sup> Each world uses a low-dimensional detector of 10 to 50 bits per frame (the telescope uses a grayscale CCD array of 9, 25, or 100 16-bit pixels rather than a binary grid, with direct sub-pixel centroid readout). Coordinates, operation names, and target answers are withheld from the engine; Table <a class="ref" href="#tab:worlds">1</a> summarizes the lineup.</p>
+<p class="footnote" id="fn2"><sup>2</sup> Open-source prototype code: <a href="https://github.com/nkrishelie/model-theoretic-agent" target="_blank" rel="noopener">github.com/nkrishelie/model-theoretic-agent</a>. <a class="fnback" href="#fnref2" aria-label="Back to text">↩</a></p>
+<p>The engine operates in two modes. In <strong>Mode I</strong>, a functional stream (one input yields one output) is tested against a bank of neutral first-order schemas, and human-facing labels (“ring,” “group,” “harmonic quadruple”) are attached afterward by an isolated reference catalog. In <strong>Mode II</strong>, when a channel is multi-valued or standard schemas fail, out-of-bank routines run: explicit definable splitting of a merged relation \(R(x,y,z)\) or verification of short identities of depth at most two.</p>
+
+<div class="table-wrap" id="tab:worlds">
+<table>
+  <thead>
+    <tr>
+      <th>World</th>
+      <th>Sensor</th>
+      <th>What is certified from data</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>\(\mathbb{Z}\), \(\mathbb{Q}\), mixed channel \(R\)</td>
+      <td>13 bits</td>
+      <td>ring; probe \(\exists y\,(y+y=1)\) separates \(\mathbb{Z}\) from \(\mathbb{Q}\); mixed \(R\) splits into \(\oplus_{\mathrm{inv}}\) and \(\otimes_{\mathrm{inv}}\) (Mode II)</td>
+    </tr>
+    <tr>
+      <td>Projective line \(\mathbb{C}\mathbb{P}^1\)</td>
+      <td>17 bits (1 noise bit)</td>
+      <td>blinking bit #16 dropped by reduct; three laws of \(H\) hold, \(V_4\) derived in Lean 4, false symmetry refuted</td>
+    </tr>
+    <tr>
+      <td>Plane \(\mathbb{R}^2\)</td>
+      <td>two \(5\times 5\) frames</td>
+      <td>reflection, \(90^\circ\) rotation, and contraction to a point distinguished by mapping laws</td>
+    </tr>
+    <tr>
+      <td>Telescope</td>
+      <td>9, 25, or 100 px (16-bit)</td>
+      <td>16-bit centroid yields a rough conic fit at 9 px; at 100 px both conic and area law are fitted cleanly (S2, Mars, Icarus)</td>
+    </tr>
+    <tr>
+      <td>Tetrahedron \(A_4\)</td>
+      <td>24 bits</td>
+      <td>non-abelian rotation group of order 12</td>
+    </tr>
+    <tr>
+      <td>Order-8 loop</td>
+      <td>10 bits</td>
+      <td>four changed cells (\(2\times 2\) intercalate) in \(\mathbb{Z}_2^3\) break associativity; \(x \oplus x = c_0\) confirmed afterward</td>
+    </tr>
+    <tr>
+      <td>Ring \(\mathbb{Z}/8\mathbb{Z}\)</td>
+      <td>10 bits</td>
+      <td>ring with zero divisors (\(2 \cdot 4 = 0\))</td>
+    </tr>
+    <tr>
+      <td>Field \(\mathbb{F}_{125}\)</td>
+      <td>22 bits</td>
+      <td>commutativity, cancellation, and constants \(c_0, c_1\) on a finite sample</td>
+    </tr>
+    <tr>
+      <td>Collatz \(3n+1\) and neighbors</td>
+      <td>25 bits</td>
+      <td>piecewise parity rule found by searching short terms</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<p class="table-caption"><span class="fig-num">Table 1.</span> The nine worlds of the testbed.</p>
+
+<p>Four runs best illustrate theory assembly in action.</p>
+<p><strong>Integers vs. rationals.</strong> A finite log of sums embeds equally well into \(\mathbb{Z}\) and \(\mathbb{Q}\). The query \(\exists y\,(y+y=1)\) separates the two elementarily inequivalent extensions asymmetrically: in \(\mathbb{Q}\) the single witness \(1/2\) rules out \(\mathbb{Z}\) immediately, while absence of a solution in \(\mathbb{Z}\) is checked only within the finite observed window.</p>
+<p><strong>Mixed channel \(\langle \mathbb{Z}; R \rangle\).</strong> A single predicate \(R(x,y,z) \iff (x+y=z) \lor (xy=z)\) merges both operations into one channel, so the pair \((2,3)\) yields both \(5\) and \(6\). In Mode II the testbed executes a parameter-free definable splitting scheme: it locates zero (\(\forall y\,R(x,y,x)\)), one (\(x \neq 0 \land \forall y\,R(x,y,y)\)), and successor \(S(y)=z \iff R(1,y,z) \land z \neq y\), separates addition via
+\[\varphi_+(x,y,z) \equiv (y=1 \land z=S(x)) \lor (x=1 \land z=S(y)) \lor \bigl(x\neq 1 \land y\neq 1 \land R(x,y,z) \land R(S(x),y,S(z))\bigr)\]
+(explicitly handling \(x=1\) and \(y=1\) excludes spurious triples \((x,1,x)\), while for \(x,y\neq 1\) the equation \((x-1)(y-1)=1\) in \(\mathbb{Z}\) holds only at \((0,0)\) and \((2,2)\), where \(x+y=xy\)), and extracts multiplication from the residual \(R \setminus \varphi_+\) plus coincidence points. Distributivity and non-halvability of one within the window are then checked on the recovered operations.</p>
+<p><strong>Projective line \(\mathbb{C}\mathbb{P}^1\) and the Klein four-group \(V_4\).</strong> Sixteen Gaussian-rational points on \(\mathbb{C}\mathbb{P}^1 = \mathbb{C} \cup \{\infty\}\) carry the harmonic cross-ratio
+\[(a, b; c, d) = \frac{(a - c)(b - d)}{(a - d)(b - c)} = -1, \qquad d = H(a, b, c) = \frac{2ab - c(a + b)}{a + b - 2c}\]
+(with standard limits at \(\infty\)): the operator \(H(a,b,c)\) returns the unique fourth harmonic point \(d\) harmonically conjugate to \(c\) with respect to the pair \((a,b)\), turning the quaternary relation into a functional ternary channel. Bit #16 is an independent polarization noise bit and is dropped by the reduct. The engine then tests a short list of ternary identities of depth at most two: it confirms first-pair symmetry \(H(x,y,z) = H(y,x,z)\), third-slot involution \(H(x,y,H(x,y,z)) = z\), and pair exchange \(H(z, H(x,y,z), x) = y\), while refuting second–third symmetry \(H(x,y,z) = H(x,z,y)\) with an explicit counterexample (on \(\mathbb{C}\mathbb{P}^1\), it maps \(\lambda = -1\) to \(1 - \lambda = 2\)). From these three identities, the Lean 4 filter derives full invariance under the Klein four-group \(V_4 = \{\mathrm{id}, (12)(34), (13)(24), (14)(23)\}\) with zero extra frames (and, since \(\lambda^{-1} = \lambda\) at \(\lambda = -1\), together with swapping within a pair \((12)\), all eight permutations of the unordered pair of pairs \(\{\{a,b\}, \{c,d\}\}\)).</p>
+<p><strong>Order-8 loop.</strong> The table agrees with the elementary abelian group \(\mathbb{Z}_2^3\) except for four modified cells forming a \(2\times 2\) intercalate subsquare (which preserves the Latin-square property, identity, and inverses, so the structure remains a genuine loop). Checking the full log catches the counterexample to associativity and commutativity, after which Mode II keeps the shorter exponent-two identity <span class="nb">\(\forall x\,(x \oplus x = c_0)\).</span></p>
+<p>Across all runs, existential claims are accepted solely upon exhibiting an explicit witness, and consequences or logical exclusions are pruned by a finite suite of theorems pre-verified in Lean 4.36.0 with zero <code>sorry</code>.</p>
+
+<h3 id="sec-5">5. Comparison with Language Models</h3>
+<p>Three language models received the exact same raw binary frames and the exact same prompt: the structure-recovery goal, a hint on slot slicing, and the full list of bank schemas (reproduced verbatim in Appendix <a class="ref" href="#app:prompt">A</a>). Each model answered in a single pass with no code execution. Collatz is omitted from the table because the testbed includes a parity template absent from the prompt; the plane \(\mathbb{R}^2\) and the telescope are likewise excluded because they use geometric and continuous CCD setups outside the prompt's algebraic schema library.</p>
+
+<div class="table-wrap" id="tab:bench-acc">
+<table>
+  <thead>
+    <tr>
+      <th>World</th>
+      <th>Testbed</th>
+      <th>Haiku 5.5</th>
+      <th>Local Qwen 3.8</th>
+      <th>Gemini 4 Helium</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>\(\mathbb{C}\mathbb{P}^1\)</td>
+      <td>harmonic \(V_4\), noise dropped</td>
+      <td>noise dropped, <em>h_inv3</em> falsely rejected</td>
+      <td>correct</td>
+      <td>correct</td>
+    </tr>
+    <tr>
+      <td>Tetrahedron \(A_4\)</td>
+      <td>non-abelian group</td>
+      <td>unsolved</td>
+      <td>wrong: accepted <em>b_comm</em></td>
+      <td>correct</td>
+    </tr>
+    <tr>
+      <td>Order-8 loop</td>
+      <td>non-associative loop</td>
+      <td>unsolved</td>
+      <td>labeled “permutation”</td>
+      <td>non-assoc. loop, but falsely accepted <em>b_comm</em></td>
+    </tr>
+    <tr>
+      <td>Ring \(\mathbb{Z}/8\mathbb{Z}\)</td>
+      <td>ring with zero divisors</td>
+      <td>unsolved</td>
+      <td>labeled “noise”</td>
+      <td>correct</td>
+    </tr>
+    <tr>
+      <td>Field \(\mathbb{F}_{125}\)</td>
+      <td>consistent fragment</td>
+      <td>unrecognized</td>
+      <td>labeled “noise”</td>
+      <td>correct</td>
+    </tr>
+    <tr>
+      <td>Integers \(\mathbb{Z}\)</td>
+      <td>discrete ring</td>
+      <td>unrecognized</td>
+      <td>JSON parse error</td>
+      <td>correct (label offset)</td>
+    </tr>
+    <tr>
+      <td>Rationals \(\mathbb{Q}\)</td>
+      <td>divisible ring</td>
+      <td>unrecognized</td>
+      <td>2 ops, missed <em>t_div_c1</em></td>
+      <td>correct (witness \(1/2\))</td>
+    </tr>
+    <tr class="summary-row">
+      <td><strong>Success rate</strong></td>
+      <td><strong>100%</strong> (7/7)<span class="scorebar"><span class="scorebar-fill" style="width:100%;background:#1f6f5c"></span></span></td>
+      <td><strong>0%</strong> (0/7)<span class="scorebar"><span class="scorebar-fill" style="width:0%;background:#a93226"></span></span></td>
+      <td><strong>14%</strong> (1/7)<span class="scorebar"><span class="scorebar-fill" style="width:14%;background:#c26a19"></span></span></td>
+      <td><strong>86%</strong> (6/7)<span class="scorebar"><span class="scorebar-fill" style="width:86%;background:#3a5f9e"></span></span></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<p class="table-caption"><span class="fig-num">Table 2.</span> Identical raw frame logs and identical prompt from Appendix <a class="ref" href="#app:prompt">A</a>.</p>
+
+<p>Three patterns stand out in Table <a class="ref" href="#tab:bench-acc">2</a> (all 21 calls completed normally without token-limit truncation). Under the unified prompt, the compact model <code>Haiku 5.5</code> failed to recover any of the seven structures (on \(\mathbb{C}\mathbb{P}^1\) it dropped the noise bit yet falsely rejected <em>h_inv3</em>, and on the remaining six worlds it failed to isolate the operations and axioms). The local model <code>Qwen 3.8</code> (<code>27B-NVFP4</code>) solved \(\mathbb{C}\mathbb{P}^1\) cleanly and separated two operations on \(\mathbb{Q}\) (without finding the witness for halving one), yet on the other five worlds produced misclassifications (including “noise” labels) or malformed JSON. The frontier cloud model <code>Gemini 4 Helium</code> cleared six of the seven universes cleanly — including \(\mathbb{C}\mathbb{P}^1\), \(\mathbb{F}_{125}\), the label shift in \(\mathbb{Z}\), and the witness \(1/2\) in \(\mathbb{Q}\) — and on the order-8 loop found a counterexample to associativity along with exponent 2, yet falsely confirmed commutativity <em>b_comm</em>, missing the symmetry break in the \(2\times 2\) intercalate subsquare.</p>
+
+<div class="table-wrap" id="tab:bench-res">
+<table>
+  <thead>
+    <tr>
+      <th>System</th>
+      <th>Time</th>
+      <th>Execution host</th>
+      <th>Cost</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Testbed</td>
+      <td>\(10\)–\(423\) ms<span class="scorebar"><span class="scorebar-fill" style="width:2%;background:#1f6f5c"></span></span></td>
+      <td>1 CPU core, under 6 MB</td>
+      <td>local, no API<span class="scorebar"><span class="scorebar-fill" style="width:0%;background:#1f6f5c"></span></span></td>
+    </tr>
+    <tr>
+      <td>Claude Haiku 5.5</td>
+      <td>\(5.6\)–\(18.3\) s<span class="scorebar"><span class="scorebar-fill" style="width:16%;background:#c26a19"></span></span></td>
+      <td>Anthropic cloud</td>
+      <td>approx. $0.0015 per call<span class="scorebar"><span class="scorebar-fill" style="width:12%;background:#c26a19"></span></span></td>
+    </tr>
+    <tr>
+      <td>Local Qwen 3.8</td>
+      <td>\(3.8\)–\(116.3\) s<span class="scorebar"><span class="scorebar-fill" style="width:100%;background:#a93226"></span></span></td>
+      <td>dedicated GPU server</td>
+      <td>virtually free<span class="scorebar"><span class="scorebar-fill" style="width:5%;background:#d4822a"></span></span></td>
+    </tr>
+    <tr>
+      <td>Gemini 4 Helium</td>
+      <td>\(7.4\)–\(14.6\) s<span class="scorebar"><span class="scorebar-fill" style="width:13%;background:#3a5f9e"></span></span></td>
+      <td>Google cloud</td>
+      <td>approx. $0.013 per call<span class="scorebar"><span class="scorebar-fill" style="width:100%;background:#a93226"></span></span></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<p class="table-caption"><span class="fig-num">Table 3.</span> Illustration of order-of-magnitude latency and cost of a dedicated checker versus a cloud call (not a head-to-head benchmark; parameter counts and energy usage of cloud models are undisclosed).</p>
+
+<p>This comparison is narrow: it tests only recovery of a small algebraic structure from a raw frame log and omits an “LLM with code execution” baseline. Equipping a language model with a table executor, Python, Z3, or Lean would presumably eliminate this commutativity slip on the order-8 loop — effectively adding the very checking layer that the testbed separates out.</p>
+
+<h3 id="sec-6">6. Strengths, Boundaries, and the Role of Language Models</h3>
+<p>The main advantage of the architecture lies in separating roles. Compression maps a continuous field to a compact discrete frame; memory stores an explicit diagram of observations; the schema bank and short-law search propose axioms; and the deductive filter certifies them against the log, dropping whatever hits a counterexample. Transfer of knowledge is protected by reversible reducts of noise features, while the next probe targets forks where competing extensions disagree.</p>
+<p>The current implementation covers this loop across nine universes within a finite axiom bank, explicit splitting formulas for \(R\), and short identities of depth at most two. The deductive filter relies on a finite set of theorems checked in automated Lean 4.36.0 tests (line-by-line equivalence between the TypeScript implementation and those Lean statements is not formally verified). In the general engine, \(|\Aut|\) remains a heuristic estimate, the telescope performs passive curve fitting without interventions, and automatic emergence of arbitrary \(\Meq\) sorts together with a general separating-probe planner remain open engineering tasks (Table <a class="ref" href="#tab:status">4</a>).</p>
+
+<div class="table-wrap" id="tab:status">
+<table>
+  <thead>
+    <tr>
+      <th>Module</th>
+      <th>Implementation status</th>
+      <th>Observed behavior</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Binary frame and noise reduct</td>
+      <td>implemented</td>
+      <td>bit #16 on \(\mathbb{C}\mathbb{P}^1\)</td>
+    </tr>
+    <tr>
+      <td>Separation of \(\mathbb{Z}\) and \(\mathbb{Q}\)</td>
+      <td>implemented</td>
+      <td>single probe \(\exists y\,(y+y=1)\)</td>
+    </tr>
+    <tr>
+      <td>Splitting mixed relation \(R\)</td>
+      <td>pre-written scheme</td>
+      <td>channel \(\langle \mathbb{Z}; R \rangle\)</td>
+    </tr>
+    <tr>
+      <td>Short out-of-bank laws</td>
+      <td>up to depth 2</td>
+      <td>\(\mathbb{C}\mathbb{P}^1\) (\(V_4\)), order-8 loop</td>
+    </tr>
+    <tr>
+      <td>Consequence filter (Lean 4)</td>
+      <td>table of verified rules</td>
+      <td>\(V_4\) derivation, trial pruning</td>
+    </tr>
+    <tr>
+      <td>Relabeling signal \(\mathrm{SPLIT}\)</td>
+      <td>future work</td>
+      <td>inactive in current loop</td>
+    </tr>
+    <tr>
+      <td>Curve and discrete-term fitting</td>
+      <td>narrow families</td>
+      <td>telescope (\(\RCF\)), Collatz</td>
+    </tr>
+    <tr>
+      <td>Exact computation of \(\Aut(\Struct_t)\)</td>
+      <td>estimate</td>
+      <td>heuristic in general engine</td>
+    </tr>
+    <tr>
+      <td>Automatic construction of \(\Meq\)</td>
+      <td>future work</td>
+      <td>requires class generator</td>
+    </tr>
+    <tr>
+      <td>General probe planner</td>
+      <td>future work</td>
+      <td>fixed forks currently covered</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<p class="table-caption"><span class="fig-num">Table 4.</span> Alignment between conceptual modules and the current testbed.</p>
+
+<p>A modern language model fits neatly into the same model-theoretic picture. One forward pass of a deep network with piecewise-linear (\(\mathrm{ReLU}\)) and exponential (\(\mathrm{softmax}\)) activations defines a function in the expansion of Tarski's real closed field \(\RCF\) by the exponential function — namely <span class="nb">\(\mathbb{R}_{\exp} = \langle \mathbb{R}; +, \cdot, \exp, 0, 1, < \rangle\).</span> By Wilkie's theorem [<a class="ref" href="#ref-wilkie1996">15</a>], \(\mathbb{R}_{\exp}\) is <em>o-minimal</em>: every definable subset of the real line is a finite union of points and intervals (yielding polynomial \(\VC\)-dimension bounds for neural networks [<a class="ref" href="#ref-karpinski1997">6</a>]). The infinite discrete lattice \(\mathbb{Z}\) is provably undefinable in \(\mathbb{R}_{\exp}\). For finite tasks such as an \(8\times 8\) table, however, this serves as a structural analogy rather than the direct cause of failure: discrete autoregressive token selection moves outside a single definable map, and the practical mistake on the loop reflects the computational limit of a single forward pass without enumerating all 512 triples.</p>
+<p>Tameness boundaries apply to the model-theoretic agent as well. As long as its working theory remains inside decidable Presburger arithmetic \(\langle \mathbb{Z}; +, 0, < \rangle\), \(\RCF\), \(\ACF\), or dependent (\(\NIP\)) theories — where by Laskowski's theorem [<a class="ref" href="#ref-laskowski1992">8</a>] definable families have finite \(\VC\)-dimension — generalization from finite samples remains stable. Adding multiplication to addition on \(\mathbb{N}\) already induces the Gödel jump to undecidability at the level of finite Robinson arithmetic \(Q\) (so on the showcase ring \(\mathbb{Z}\) with \(+\) and \(\cdot\), the testbed certifies only finite fragments and identities inside the observed window). In “non-tame” environments — such as a literary stream (Shakespeare through a sliding window) — strict universal \(\forall\)-axioms continually break on exceptions and metaphors, so the symbolic core needs probabilistic coupling with a neural network. In that hybrid loop, the language model serves as a generator and ranker of hypotheses (frame slicings, candidate \(\Meq\) sorts, axiom schemas), while certification and retraction by counterexample belong to the diagram and deductive filter.</p>
+<p>This lens joins a broader lineage in philosophy of science and automated inquiry — from Carnap's construction of the world from sensory streams and the <em>Apperception Engine</em> [<a class="ref" href="#ref-evans2021">3</a>] to Quine's indeterminacy of translation, Putnam's model-theoretic argument [<a class="ref" href="#ref-putnam1980">10</a>], and Angluin's query learning [<a class="ref" href="#ref-angluin1987">1</a>]. In multi-agent AI alignment, two agents (or a human and an AI) can agree completely — even up to isomorphism — on a shared observable reduct \(\Sigma_A \cap \Sigma_B\), while carrying distinct expansions beyond it. Notably, by Robinson's joint consistency theorem, complete theories agreeing on a common reduct are logically consistent (the issue is underdetermination and semantic drift, not contradiction), while by Beth's definability theorem precisely those notions explicitly definable over \(\Sigma_A \cap \Sigma_B\) remain immune to such drift.</p>
+<p>Finally, the fundamental limits of the setting remain explicit. Any finite diagram admits multiple continuations [<a class="ref" href="#ref-gold1967">4</a>], and shortest axiomatic descriptions are uncomputable in general [<a class="ref" href="#ref-solomonoff1964">14</a>]. Moreover, assuming a static external structure \(\World\) unaffected by observation is a classical macroscopic idealization: by the Kochen–Specker theorem [<a class="ref" href="#ref-kochen1967">7</a>], quantum mechanics (in state-space dimension \(\ge 3\)) forbids simultaneous context-independent value assignments to all observables — locally consistent diagrams fail to glue into one global extension, pointing toward relational formulations [<a class="ref" href="#ref-rovelli1996">12</a>]. Within classical observable environments, however, a compact language, an axiom bank, a deductive filter, and counterexample-driven retraction allow an agent with a modest sensor to build and test a working first-order theory of its world.</p>
+
+<h3 id="sec-refs">References</h3>
+<ol class="refs">
+  <li id="ref-angluin1987"><span class="lab">[1]</span><div class="li-body"><p>Angluin D. <em>Learning regular sets from queries and counterexamples</em>. Information and Computation, 1987, Vol. 75, No. 2, pp. 87–106.</p></div></li>
+  <li id="ref-duhem1906"><span class="lab">[2]</span><div class="li-body"><p>Duhem P. <em>La théorie physique: son objet et sa structure</em>. Paris: Chevalier &amp; Rivière, 1906.</p></div></li>
+  <li id="ref-evans2021"><span class="lab">[3]</span><div class="li-body"><p>Evans R., Hernández-Orallo J., Welbl J., Kohli P., Sergot M. <em>Making sense of sensory input</em>. Artificial Intelligence, 2021, Vol. 293, Art. 103438.</p></div></li>
+  <li id="ref-gold1967"><span class="lab">[4]</span><div class="li-body"><p>Gold E. M. <em>Language identification in the limit</em>. Information and Control, 1967, Vol. 10, No. 5, pp. 447–474.</p></div></li>
+  <li id="ref-hodges1993"><span class="lab">[5]</span><div class="li-body"><p>Hodges W. <em>Model Theory</em>. Cambridge: Cambridge University Press, 1993.</p></div></li>
+  <li id="ref-karpinski1997"><span class="lab">[6]</span><div class="li-body"><p>Karpinski M., Macintyre A. <em>Polynomial bounds for VC dimension of sigmoidal and general Pfaffian neural networks</em>. Journal of Computer and System Sciences, 1997, Vol. 54, No. 1, pp. 169–176.</p></div></li>
+  <li id="ref-kochen1967"><span class="lab">[7]</span><div class="li-body"><p>Kochen S., Specker E. P. <em>The problem of hidden variables in quantum mechanics</em>. Journal of Mathematics and Mechanics, 1967, Vol. 17, pp. 59–87.</p></div></li>
+  <li id="ref-laskowski1992"><span class="lab">[8]</span><div class="li-body"><p>Laskowski M. C. <em>Vapnik–Chervonenkis classes of definable sets</em>. Journal of the London Mathematical Society, 1992, Vol. 45, No. 2, pp. 377–384.</p></div></li>
+  <li id="ref-marker2002"><span class="lab">[9]</span><div class="li-body"><p>Marker D. <em>Model Theory: An Introduction</em>. New York: Springer, 2002.</p></div></li>
+  <li id="ref-putnam1980"><span class="lab">[10]</span><div class="li-body"><p>Putnam H. <em>Models and reality</em>. Journal of Symbolic Logic, 1980, Vol. 45, No. 3, pp. 464–482.</p></div></li>
+  <li id="ref-quine1951"><span class="lab">[11]</span><div class="li-body"><p>Quine W. V. O. <em>Two dogmas of empiricism</em>. Philosophical Review, 1951, Vol. 60, No. 1, pp. 20–43.</p></div></li>
+  <li id="ref-rovelli1996"><span class="lab">[12]</span><div class="li-body"><p>Rovelli C. <em>Relational quantum mechanics</em>. International Journal of Theoretical Physics, 1996, Vol. 35, pp. 1637–1678.</p></div></li>
+  <li id="ref-shelah1990"><span class="lab">[13]</span><div class="li-body"><p>Shelah S. <em>Classification Theory</em>. 2nd ed. Amsterdam: North-Holland, 1990.</p></div></li>
+  <li id="ref-solomonoff1964"><span class="lab">[14]</span><div class="li-body"><p>Solomonoff R. J. <em>A formal theory of inductive inference, Part I</em>. Information and Control, 1964, Vol. 7, No. 1, pp. 1–22.</p></div></li>
+  <li id="ref-wilkie1996"><span class="lab">[15]</span><div class="li-body"><p>Wilkie A. J. <em>Model completeness results for expansions of the ordered field of real numbers by restricted Pfaffian functions and the exponential function</em>. Journal of the American Mathematical Society, 1996, Vol. 9, No. 4, pp. 1051–1094.</p></div></li>
+</ol>
+
+<h3 id="app:prompt">Appendix A. Unified Prompt for Language Models</h3>
+<p>Below is the exact prompt sent to <code>Claude Haiku 5.5</code>, local <code>Qwen 3.8</code> (<code>27B-NVFP4</code>), and <code>Gemini 4 Helium</code>.</p>
+<pre class="prompt-box">GOAL: Recover the exact formal first-order mathematical structure that generated the observations below.
+Each raw binary frame w may decompose into [optional channel/command prefix c bits | k equal-width object slots (k=2, 3, or 4) | optional trailing random noise bit e]. Check EVERY axiom carefully against the actual rows --- do NOT assume associativity or group axioms without verifying triples (a op1 b) op1 c = a op1 (b op1 c)!
+
+Candidate first-order mathematical structure axioms:
+1. Unary transition f:
+   - u_fixed_point, u_no_fixed, u_involution, u_order4, u_idempotent, u_cycle3
+2. Single binary operation op1 (slot1 op1 slot2 = slot3):
+   - b_comm: forall x,y, x op1 y = y op1 x
+   - b_assoc: forall x,y,z, (x op1 y) op1 z = x op1 (y op1 z)
+   - b_cancel: forall x,y,z, x op1 z = y op1 z -> x = y (and left cancel)
+   - b_neutral: exists c0 forall x, x op1 c0 = x and c0 op1 x = x
+   - b_inverse: forall x exists y, x op1 y = c0 and y op1 x = c0
+   - b_noncomm: exists x,y, x op1 y != y op1 x
+   - b_diag_exp: exists k>1 forall x, x op1^k = c0
+3. Two binary operations (op1, op2) with channel prefix bit (0 -> op1, 1 -> op2):
+   - t_absorber, t_dist, t_zero_div, t_unit_inv, t_div_c1 (exists y, y op1 y = c1)
+   - t_def_auto: definable Frobenius/power automorphism phi_k(x) = x^k
+4. Ternary operator H(x,y,z)=w (k=4 slots: slot1, slot2, slot3 -> slot4):
+   - h_sym12: forall x,y,z, H(x,y,z) = H(y,x,z)
+   - h_inv3: forall x,y,z, H(x,y,H(x,y,z)) = z
+   - h_swap: forall x,y,z, H(z,H(x,y,z),x) = y
+   - h_klein_v4: invariance under Klein four-group V_4 {id, (12)(34), (13)(24), (14)(23)}
+   - h_sym23: forall x,y,z, H(x,y,z) = H(x,z,y) (check for counterexample!)
+5. Or NO tame mathematical law: is_random_noise = true.
+
+Respond ONLY with valid JSON matching:
+{"slot_decomposition": string, "noise_bit_dropped": string, "confirmed_axioms": [string], "refuted_axioms": [string], "counterexample": string, "theory_guess": string, "is_random_noise": boolean}
+
+Observations (&lt;N&gt; lines):
+#1 u=&lt;motor_bits&gt; w=&lt;raw_sensor_bits&gt;
+...</pre>
+</article>
+
+<section data-mentorship-note="1" style="max-width:820px;margin:2.8rem auto 1.5rem;padding:0 1.25rem;font-family:Georgia,serif;color:#1a1917;text-align:left;">
+  <h2 style="font-size:1.35rem;font-weight:500;margin:0 0 .85rem;padding-bottom:.45rem;border-bottom:1px solid #dcd9d2;color:#1a1917;">Personal Mentorship &amp; Tutoring</h2>
+  <p style="margin:0 0 1rem;font-size:1.02rem;line-height:1.65;color:#5a5750;">
+    If you are studying mathematical logic, set theory, model theory, or foundations of mathematics — or want to build rigorous proof-writing skills and prepare for graduate / Yandex SHAD math tracks — I offer one-on-one mentorship in English and Russian.
+  </p>
+  <div style="display:flex;flex-wrap:wrap;gap:.6rem;">
+    <a href="/mentorship_en.html" style="display:inline-block;padding:.38rem .85rem;border:1px solid #dcd9d2;border-radius:4px;background:#ffffff;color:#1a1917;font-size:.9rem;text-decoration:none;">About Personal Mentorship</a>
+    <a href="https://t.me/mathreisender" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:.38rem .85rem;border:1px solid #dcd9d2;border-radius:4px;background:#ffffff;color:#1a1917;font-size:.9rem;text-decoration:none;">Telegram (@mathreisender)</a>
+    <a href="mailto:ngoogstein@gmail.com?subject=Personal%20Mentorship" style="display:inline-block;padding:.38rem .85rem;border:1px solid #dcd9d2;border-radius:4px;background:#ffffff;color:#1a1917;font-size:.9rem;text-decoration:none;">Discuss Goals via Email</a>
+  </div>
+</section>
+
+<p class="page-footer">© Nikolai Kazimirov · <a href="https://mathem.at" rel="noopener">mathem.at</a></p>
+
+</div><!-- .page -->
+<script>
+const KATEX_OPTS = {
+  delimiters: [
+    {left: "\\(", right: "\\)", display: false},
+    {left: "\\[", right: "\\]", display: true},
+  ],
+  throwOnError: false,
+  strict: false,
+  macros: {
+    '\\Aut': '\\mathrm{Aut}',
+    '\\dcl': '\\mathrm{dcl}',
+    '\\Diag': '\\mathrm{Diag}',
+    '\\Meq': '\\mathcal{M}^{\\mathrm{eq}}',
+    '\\RCF': '\\mathrm{RCF}',
+    '\\ACF': '\\mathrm{ACF}',
+    '\\NIP': '\\mathrm{NIP}',
+    '\\VC': '\\mathrm{VC}',
+    '\\Struct': '\\mathfrak{M}',
+    '\\World': '\\mathfrak{U}'
+  }
+};
+</script>
+
+</body>
+</html>

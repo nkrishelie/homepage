@@ -292,6 +292,20 @@ export const MATERIALS_ITEMS: MaterialItem[] = [
     "lang": "ru"
   },
   {
+    "filename": "model_theoretic_agent_en.html",
+    "href": "/Materials/model_theoretic_agent_en.html",
+    "title": "A Model-Theoretic AI Agent",
+    "category": "foundations",
+    "lang": "en"
+  },
+  {
+    "filename": "model_theoretic_agent.html",
+    "href": "/Materials/model_theoretic_agent.html",
+    "title": "Теоретико-модельный ИИ-агент",
+    "category": "foundations",
+    "lang": "ru"
+  },
+  {
     "filename": "propositional_calculus_en.html",
     "href": "/Materials/propositional_calculus_en.html",
     "title": "Propositional Calculus: Finitary Basis and Models",
